@@ -1,0 +1,221 @@
+import type { FoodCategory, Restaurant, VisitRecord } from '../types/dine';
+
+export const FOOD_CATEGORIES: FoodCategory[] = [
+  '한식',
+  '베트남/아시안',
+  '일식',
+  '회/해산물',
+  '중식',
+  '양식',
+  '고기/구이',
+  '분식/면',
+  '기타',
+];
+
+export const CATEGORY_STYLE: Record<
+  FoodCategory,
+  { badge: string; dot: string; wheel: string }
+> = {
+  한식: {
+    badge:
+      'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/12 dark:text-amber-300',
+    dot: 'bg-amber-400',
+    wheel: '#d4a63c',
+  },
+  '베트남/아시안': {
+    badge:
+      'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/12 dark:text-emerald-300',
+    dot: 'bg-emerald-400',
+    wheel: '#10b981',
+  },
+  일식: {
+    badge:
+      'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-500/35 dark:bg-sky-500/12 dark:text-sky-300',
+    dot: 'bg-sky-400',
+    wheel: '#38bdf8',
+  },
+  '회/해산물': {
+    badge:
+      'border-cyan-300 bg-cyan-50 text-cyan-800 dark:border-cyan-500/35 dark:bg-cyan-500/12 dark:text-cyan-300',
+    dot: 'bg-cyan-400',
+    wheel: '#06b6d4',
+  },
+  중식: {
+    badge:
+      'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-500/35 dark:bg-rose-500/12 dark:text-rose-300',
+    dot: 'bg-rose-400',
+    wheel: '#f43f5e',
+  },
+  양식: {
+    badge:
+      'border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-500/35 dark:bg-violet-500/12 dark:text-violet-300',
+    dot: 'bg-violet-400',
+    wheel: '#8b5cf6',
+  },
+  '고기/구이': {
+    badge:
+      'border-orange-300 bg-orange-50 text-orange-800 dark:border-orange-500/35 dark:bg-orange-500/12 dark:text-orange-300',
+    dot: 'bg-orange-400',
+    wheel: '#f97316',
+  },
+  '분식/면': {
+    badge:
+      'border-yellow-300 bg-yellow-50 text-yellow-800 dark:border-yellow-500/35 dark:bg-yellow-500/12 dark:text-yellow-300',
+    dot: 'bg-yellow-400',
+    wheel: '#eab308',
+  },
+  기타: {
+    badge:
+      'border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-300',
+    dot: 'bg-neutral-400',
+    wheel: '#6c6a66',
+  },
+};
+
+export const SEED_RESTAURANTS: Restaurant[] = [
+  {
+    id: 'rest-thepho',
+    name: '더포',
+    category: '베트남/아시안',
+    signatureMenus: ['쌀국수', '분짜', '월남쌈', '반세오'],
+    tags: ['따뜻한 국물', '면 요리', '깔끔한 한 끼', '가족 외식'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '따뜻하고 깔끔하게 베트남 쌀국수나 분짜가 당길 때',
+    favorite: true,
+    createdAt: '2026-12-01',
+  },
+  {
+    id: 'rest-jojo',
+    name: '조조칼국수',
+    category: '한식',
+    signatureMenus: ['동죽칼국수', '해물파전'],
+    tags: ['따뜻한 국물', '면 요리', '비 오는 날', '가족 외식'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 5,
+    memo: '칼국수 국물과 바삭한 해물파전 조합이 당길 때',
+    favorite: true,
+    createdAt: '2026-12-01',
+  },
+  {
+    id: 'rest-simji',
+    name: '심지',
+    category: '한식',
+    signatureMenus: ['돈까스'],
+    tags: ['깔끔한 한 끼', '든든한 식사', '동네 맛집'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '바삭한 돈까스가 당길 때',
+    favorite: false,
+    createdAt: '2026-12-01',
+  },
+  {
+    id: 'rest-sudal',
+    name: '수달횟집',
+    category: '회/해산물',
+    signatureMenus: ['회정식', '물회정식'],
+    tags: ['특별한 날', '술안주', '가족 외식', '저녁 외식'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩₩',
+    weight: 3,
+    memo: '신선한 회정식·물회정식이 당기는 외식',
+    favorite: true,
+    createdAt: '2026-12-01',
+  },
+  {
+    id: 'rest-hobak-chueotang',
+    name: '호박 추어탕',
+    category: '한식',
+    signatureMenus: ['추어탕'],
+    tags: ['따뜻한 국물', '든든한 식사', '보양식', '가족 외식'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '진하고 구수한 추어탕으로 든든하게 몸보신할 때',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+  {
+    id: 'rest-gullojangsaeng',
+    name: '굴로장생',
+    category: '회/해산물',
+    signatureMenus: ['굴국밥', '굴전', '멍게비빔밥'],
+    tags: ['따뜻한 국물', '해산물', '제철 메뉴', '술안주'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '시원한 굴국밥과 굴 요리가 당길 때',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+  {
+    id: 'rest-casserole-and-more',
+    name: '캐서롤앤 모어',
+    category: '양식',
+    signatureMenus: ['스파게티', '피자', '스테이크'],
+    tags: ['양식', '분위기 좋은', '특별한 날', '데이트/모임'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '스파게티·피자·스테이크가 당기는 양식 외식',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+  {
+    id: 'rest-hyojadong-sottukkeong',
+    name: '효자동솥뚜껑',
+    category: '고기/구이',
+    signatureMenus: ['삼겹살'],
+    tags: ['고기 구이', '저녁 외식', '가족 외식', '술안주'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '솥뚜껑에 구워 먹는 삼겹살과 마무리가 당길 때',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+  {
+    id: 'rest-duryu-haemultang',
+    name: '두류해물탕',
+    category: '회/해산물',
+    signatureMenus: ['해물탕', '해물찜'],
+    tags: ['따뜻한 국물', '해산물', '가족 외식', '술안주'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩₩',
+    weight: 4,
+    memo: '푸짐하고 얼큰한 해물탕·해물찜이 당길 때',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+  {
+    id: 'rest-hongrim',
+    name: '홍림',
+    category: '중식',
+    signatureMenus: ['짜장면', '짬뽕', '탕수육', '마파두부덮밥'],
+    tags: ['면 요리', '든든한 식사', '중식', '가족 외식'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '짜장면·짬뽕·탕수육·마파두부덮밥이 당길 때',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+  {
+    id: 'rest-leewoocheol-samgyetang',
+    name: '이우철삼계탕',
+    category: '한식',
+    signatureMenus: ['한방삼계탕'],
+    tags: ['따뜻한 국물', '보양식', '든든한 식사', '가족 외식'],
+    distanceNote: '우리집 부근',
+    priceRange: '₩₩',
+    weight: 4,
+    memo: '진한 국물의 삼계탕으로 든든하게 챙겨 먹을 때',
+    favorite: false,
+    createdAt: '2026-12-31',
+  },
+];
+
+export const SEED_VISITS: VisitRecord[] = [];

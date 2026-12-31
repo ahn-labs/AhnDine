@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>AhnDine — 우리집 맛집 · 메뉴 추천 · 식사 아카이브</title>
+    <meta
+      name="description"
+      content="주변 맛집을 기록하고, 언제 무엇을 먹었는지 기억하며 가중치 룰렛으로 오늘의 외식 메뉴를 추천받는 아카이브"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ahndine:theme:v1');
+          var isLight = t === 'light';
+          if (!isLight) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-neutral-50 text-neutral-900 antialiased selection:bg-amber-400/30 selection:text-amber-900 dark:bg-neutral-950 dark:text-neutral-100 dark:selection:text-amber-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

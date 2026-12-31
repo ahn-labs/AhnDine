@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Classic Ahn-series plate & cutlery icon matching AhnCine aesthetic -->
+  <circle cx="32" cy="32" r="24" fill="#111111" stroke="#e5c158" stroke-width="3" />
+  <circle cx="32" cy="32" r="15" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85" />
+  <!-- Fork (left) -->
+  <path
+    d="M23 19v10c0 2.5 2 4 4 4v12"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M27 19v10M31 19v10"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+  <!-- Knife (right) -->
+  <path
+    d="M40 45V19c3.5 1 4.5 5 4.5 9.5 0 2.5-1.2 4-4.5 4.5"
+    fill="none"
+    stroke="#e5c158"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
