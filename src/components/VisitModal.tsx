@@ -1,5 +1,6 @@
 import { Star, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { useBackClose } from '../hooks/useBackClose';
 import type { Restaurant } from '../types/dine';
 import { getTodayISO } from '../utils/recommend';
 
@@ -37,6 +38,8 @@ export function VisitModal({
   const [rating, setRating] = useState(0);
   const [memo, setMemo] = useState('');
 
+  useBackClose(true, onClose);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!restaurantId) return;
@@ -51,7 +54,12 @@ export function VisitModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-50">

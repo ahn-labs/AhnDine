@@ -1,6 +1,7 @@
 import { MapPin, Search, Trash2, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { FOOD_CATEGORIES } from '../data/seedRestaurants';
+import { useBackClose } from '../hooks/useBackClose';
 import type { FoodCategory, PriceRange, Restaurant } from '../types/dine';
 import {
   getKakaoAppKey,
@@ -49,6 +50,8 @@ export function RestaurantModal({
   const [placeSearching, setPlaceSearching] = useState(false);
   const [placeError, setPlaceError] = useState<string | null>(null);
   const kakaoAppKey = getKakaoAppKey();
+
+  useBackClose(true, onClose);
 
   const handlePlaceSearch = async () => {
     const q = (placeQuery || name).trim();
@@ -121,7 +124,12 @@ export function RestaurantModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-50">

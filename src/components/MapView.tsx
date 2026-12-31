@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORY_STYLE } from '../data/seedRestaurants';
+import { useBackClose } from '../hooks/useBackClose';
 import type { Restaurant, RestaurantInsight } from '../types/dine';
 import {
   getKakaoAppKey,
@@ -223,6 +224,8 @@ export function MapView({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [autoAssigning, setAutoAssigning] = useState(false);
   const [autoMessage, setAutoMessage] = useState<string | null>(null);
+
+  useBackClose(selectedId !== null, () => setSelectedId(null));
 
   const mappedInsights = useMemo(
     () =>
