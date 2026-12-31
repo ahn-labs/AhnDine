@@ -84,6 +84,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '따뜻하고 깔끔하게 베트남 쌀국수나 분짜가 당길 때',
     favorite: true,
+    image: 'menus/thepho.jpg',
     createdAt: '2026-12-01',
   },
   {
@@ -97,6 +98,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 5,
     memo: '칼국수 국물과 바삭한 해물파전 조합이 당길 때',
     favorite: true,
+    image: 'menus/jojo.jpg',
     createdAt: '2026-12-01',
   },
   {
@@ -110,6 +112,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '바삭한 돈까스가 당길 때',
     favorite: false,
+    image: 'menus/simji.jpg',
     createdAt: '2026-12-01',
   },
   {
@@ -123,6 +126,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 3,
     memo: '신선한 회정식·물회정식이 당기는 외식',
     favorite: true,
+    image: 'menus/sudal.jpg',
     createdAt: '2026-12-01',
   },
   {
@@ -136,6 +140,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '진하고 구수한 추어탕으로 든든하게 몸보신할 때',
     favorite: false,
+    image: 'menus/hobak.jpg',
     createdAt: '2026-12-31',
   },
   {
@@ -149,6 +154,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '시원한 굴국밥과 굴 요리가 당길 때',
     favorite: false,
+    image: 'menus/gullo.jpg',
     createdAt: '2026-12-31',
   },
   {
@@ -162,6 +168,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '스파게티·피자·스테이크가 당기는 양식 외식',
     favorite: false,
+    image: 'menus/casserole.jpg',
     createdAt: '2026-12-31',
   },
   {
@@ -175,6 +182,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '솥뚜껑에 구워 먹는 삼겹살과 마무리가 당길 때',
     favorite: false,
+    image: 'menus/hyojadong.jpg',
     createdAt: '2026-12-31',
   },
   {
@@ -188,6 +196,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '푸짐하고 얼큰한 해물탕·해물찜이 당길 때',
     favorite: false,
+    image: 'menus/duryu.jpg',
     createdAt: '2026-12-31',
   },
   {
@@ -201,6 +210,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '짜장면·짬뽕·탕수육·마파두부덮밥이 당길 때',
     favorite: false,
+    image: 'menus/hongrim.jpg',
     createdAt: '2026-12-31',
   },
   {
@@ -214,6 +224,7 @@ export const SEED_RESTAURANTS: Restaurant[] = [
     weight: 4,
     memo: '진한 국물의 삼계탕으로 든든하게 챙겨 먹을 때',
     favorite: false,
+    image: 'menus/samgyetang.jpg',
     createdAt: '2026-12-31',
   },
 ];

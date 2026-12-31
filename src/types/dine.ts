@@ -31,6 +31,7 @@ export interface Restaurant {
   lng?: number;
   address?: string;
   kakaoPlaceId?: string;
+  image?: string;
   createdAt: string;
 }
 

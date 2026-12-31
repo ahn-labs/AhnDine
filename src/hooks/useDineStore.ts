@@ -5,7 +5,7 @@ import type { ExportPayload, Restaurant, VisitRecord } from '../types/dine';
 const RESTAURANTS_KEY = 'ahndine:restaurants:v1';
 const VISITS_KEY = 'ahndine:visits:v1';
 const SEED_VERSION_KEY = 'ahndine:seed_version:v1';
-const CURRENT_SEED_VERSION = 6;
+const CURRENT_SEED_VERSION = 8;
 
 const MENU_PATCH_V4 = new Set([
   'rest-thepho',
@@ -60,21 +60,26 @@ function loadInitialRestaurants(): Restaurant[] {
   if (savedSeedVersion < CURRENT_SEED_VERSION) {
     const seedById = new Map(SEED_RESTAURANTS.map((r) => [r.id, r]));
     const updated = saved.map((r) => {
+      const seed = seedById.get(r.id);
+      const next = { ...r };
+      if (
+        savedSeedVersion < 8 &&
+        seed?.image &&
+        (!next.image || next.image.endsWith('.png'))
+      ) {
+        next.image = seed.image;
+      }
       if (
         (savedSeedVersion < 4 && MENU_PATCH_V4.has(r.id)) ||
         (savedSeedVersion < 5 && MENU_PATCH_V5.has(r.id)) ||
         (savedSeedVersion < 6 && MENU_PATCH_V6.has(r.id))
       ) {
-        const seed = seedById.get(r.id);
         if (seed) {
-          return {
-            ...r,
-            signatureMenus: seed.signatureMenus,
-            memo: seed.memo,
-          };
+          next.signatureMenus = seed.signatureMenus;
+          next.memo = seed.memo;
         }
       }
-      return r;
+      return next;
     });
     const existingIds = new Set(updated.map((r) => r.id));
     const additions = SEED_RESTAURANTS.filter((r) => !existingIds.has(r.id));
